@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>10bet.mx</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <h1>10bet.mx</h1>
+      <div class="status-indicator" id="statusIndicator">
+        <span class="status-dot"></span>
+        <span class="status-text">Stopped</span>
+      </div>
+    </div>
+
+    <!-- Settings Panel -->
+    <div class="settings-panel">
+      <div class="panel-header">
+        <h2>Settings</h2>
+        <div class="button-group">
+          <button id="saveBtn" class="btn btn-primary">Save</button>
+          <button id="accountsBtn" class="btn btn-secondary">Accounts</button>
+        </div>
+      </div>
+      
+      <div class="settings-content">
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="proxy">Proxy</button>
+          <button class="tab-btn" data-tab="betting">Betting</button>
+          <!-- <button class="tab-btn" data-tab="api">API</button> -->
+        </div>
+
+        <!-- Proxy Tab -->
+        <div class="tab-content active" id="proxy-tab">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Proxy Host</label>
+              <input type="text" id="proxyHost" placeholder="proxy.example.com">
+            </div>
+            <div class="form-group small">
+              <label>Port</label>
+              <input type="text" id="proxyPort" placeholder="8080">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Username</label>
+              <input type="text" id="proxyUsername" placeholder="Optional">
+            </div>
+            <div class="form-group">
+              <label>Password</label>
+              <input type="text" id="proxyPassword" placeholder="Optional">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Target URL</label>
+            <input type="text" id="targetUrl" placeholder="https://example.com">
+          </div>
+        </div>
+
+        <!-- Betting Tab -->
+        <div class="tab-content" id="betting-tab">
+          <div class="form-row-4">
+            <div class="form-group compact">
+              <label>Bet ($)</label>
+              <input type="number" id="betValue" step="0.1" placeholder="0.1">
+            </div>
+            <div class="form-group compact">
+              <label>Min Bal</label>
+              <input type="number" id="minBalance" step="0.1" placeholder="0.1">
+            </div>
+            <div class="form-group compact">
+              <label>Min Odd</label>
+              <input type="number" id="minOdd" step="0.1" placeholder="1.0">
+            </div>
+            <div class="form-group compact">
+              <label>Max Odd</label>
+              <input type="number" id="maxOdd" step="0.1" placeholder="10.0">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group compact">
+              <label>Bet Delay (ms)</label>
+              <input type="number" id="delayBets" placeholder="2000">
+            </div>
+            <div class="form-group compact">
+              <label>Loop Delay (ms)</label>
+              <input type="number" id="loopDelay" placeholder="30000">
+            </div>
+          </div>
+          <div class="form-row inline-options">
+            <label class="checkbox-label">
+              <input type="checkbox" id="checkDuplicates" checked>
+              Skip duplicates
+            </label>
+            <span class="separator">|</span>
+            <label class="checkbox-label">
+              <input type="checkbox" id="ahAll">
+              Accept All Handicap Changes
+            </label>
+          </div>
+        </div>
+
+        <!-- API Tab -->
+        <div class="tab-content" id="api-tab">
+          <div class="form-group">
+            <label>API Access Token</label>
+            <input type="text" id="betburgerToken" placeholder="your-access-token">
+          </div>
+          <div class="form-group">
+            <label>Bet Types to Fetch</label>
+            <div class="form-row inline-options">
+              <label class="checkbox-label">
+                <input type="checkbox" id="enableValuebet" checked>
+                Valuebet
+              </label>
+              <span class="separator">|</span>
+              <label class="checkbox-label">
+                <input type="checkbox" id="enableSurebet">
+                Surebet
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Control Buttons -->
+    <div class="control-panel">
+      <button id="startBtn" class="btn btn-success">Start Bot</button>
+      <button id="stopBtn" class="btn btn-danger" disabled>Stop Bot</button>
+      <button id="clearLogsBtn" class="btn btn-secondary">Clear Logs</button>
+    </div>
+
+    <!-- Logs Panel -->
+    <div class="logs-panel">
+      <div class="panel-header">
+        <h2>Logs</h2>
+        <span class="log-count" id="logCount">0 entries</span>
+      </div>
+      <div class="logs-content" id="logsContent">
+        <div class="log-entry info">
+          <span class="log-time">00:00:00</span>
+          <span class="log-message">Ready to start. Configure settings and click "Start Bot".</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Accounts Modal -->
+  <div class="modal" id="accountsModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Manage Accounts</h2>
+        <button class="modal-close" id="closeModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="accountsList"></div>
+        <button id="addAccountBtn" class="btn btn-primary">Add Account</button>
+      </div>
+      <div class="modal-footer">
+        <button id="saveAccountsBtn" class="btn btn-success">Save Accounts</button>
+        <button id="cancelAccountsBtn" class="btn btn-secondary">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
+
+
